@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detalle de Sala</title>
+</head>
+<body>
+    <h1>Detalle de la Sala: {{ sala.nombre }}</h1>
+    <p>Capacidad: {{ sala.capacidad }}</p>
+    
+    <h2>Estado de Reserva</h2>
+    {% if reserva %}
+        <div style="border: 2px solid red; padding: 15px;">
+            <p>**SALA RESERVADA**</p>
+            <p><strong>Inicio:</strong> {{ reserva.inicio|date:"d-m-Y H:i" }}</p>
+            <p><strong>Término:</strong> {{ reserva.termino|date:"d-m-Y H:i" }}</p>
+        </div>
+    {% else %}
+        <div style="border: 2px solid green; padding: 15px;">
+            <p>**SALA DISPONIBLE**</p>
+            {% if sala.habilitada %}
+                <p><a href="{% url 'reservar' sala.id %}">Reservar esta sala</a></p>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'home' %}">Volver al listado</a>
+</body>
+</html>

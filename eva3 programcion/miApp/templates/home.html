@@ -1,0 +1,46 @@
+<h1>Salas de Estudio ITID</h1>
+
+{% if user.is_authenticated %}
+<p>Bienvenido, {{ user.username }}</p>
+    
+    <form method="post" action="{% url 'logout' %}" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit" style="background:none; border:none; color:blue; cursor:pointer; padding:0; text-decoration:underline;">
+            Cerrar sesión
+        </button>
+    </form>
+    {% else %}
+    <a href="{% url 'login' %}">Iniciar sesión</a>
+{% endif %}
+
+<h2>Listado de salas</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Nombre</th>
+        <th>Capacidad</th>
+        <th>Habilitada</th>
+        <th>Disponibilidad</th>
+        <th>Acción</th>
+    </tr>
+
+    {% for sala in salas %}
+        <tr>
+            <td>{{ sala.nombre }}</td>
+            <td>{{ sala.capacidad }}</td>
+            <td>
+                {% if sala.habilitada %}Sí{% else %}No{% endif %}
+            </td>
+            <td>
+                {% if sala.esta_reservada %}Reservada{% else %}Disponible{% endif %}
+            </td>
+            <td>
+                {% if sala.habilitada and not sala.esta_reservada %}
+                    <a href="{% url 'reservar' sala.id %}">Reservar</a>
+                {% else %}---{% endif %}
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="5">No hay salas registradas.</td></tr>
+    {% endfor %}
+</table>
